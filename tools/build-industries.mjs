@@ -134,7 +134,7 @@ ${NAV}
 
   <section class="lpsec lp" style="padding-top:0">
     <div class="pwho">
-      <div><span class="eyebrow">เริ่มจากเท่าไร</span><p>เริ่มต้น ${money(4900)} ต่อระบบ หรือ ${money(49000)} สำหรับครบ 10 ระบบ</p></div>
+      <div><span class="eyebrow">เริ่มจากเท่าไร</span><p>เริ่มต้น ${money(1900)} ต่อระบบ หรือ ${money(18900)} สำหรับครบ 10 ระบบ (Full System)</p></div>
       <div><span class="eyebrow">ธุรกิจอื่น</span><p>${INDUSTRIES.filter(x => x.id !== ind.id).map(x => `<a href="${UP}for/${x.id}/">${x.name}</a>`).join(' · ')}</p></div>
     </div>
   </section>

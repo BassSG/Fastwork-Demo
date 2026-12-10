@@ -26,7 +26,7 @@ export const PRODUCTS = [
       ['รองรับเครื่องพิมพ์ใบเสร็จไหม', 'รองรับเครื่องพิมพ์ความร้อนขนาด 80mm และบันทึกเป็น PDF ได้'],
       ['ถ้าอินเทอร์เน็ตหลุดจะขายได้ไหม', 'ในระบบจริงเก็บข้อมูลในเครื่องก่อน แล้วค่อยซิงก์เมื่อเน็ตกลับมา']
     ],
-    price: 1490, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบ-pos-ขายหน้าร้าน-ตัดสต็อกอัตโนมัติ-ออกใบเสร็จ-s.kfrb82ab3is4bh', demo: 'pos', starterScope: 'ตั้งค่าหน้าขาย 1 แบบ พร้อมใส่สินค้าเริ่มต้นไม่เกิน 10 รายการ'
+    price: 2900, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบ-pos-ขายหน้าร้าน-ตัดสต็อกอัตโนมัติ-ออกใบเสร็จ-s.kfrb82ab3is4bh', demo: 'pos', starterScope: 'ตั้งค่าหน้าขาย 1 แบบ พร้อมใส่สินค้าเริ่มต้นไม่เกิน 10 รายการ'
   },
   {
     id: 'queue', name: 'จองคิว / นัดหมาย', short: 'ระบบคิว', icon: 'calendar', color: '#0E6E8C',
@@ -52,7 +52,7 @@ export const PRODUCTS = [
       ['ช่างคนหนึ่งรับได้กี่คิวพร้อมกัน', 'ตั้งได้ต่อช่าง ระบบเตือนเมื่อทับเวลา'],
       ['ถ้าลูกค้าไม่มาตามนัด', 'กดยกเลิกแล้วช่องว่างกลับมาขายต่อได้ทันที']
     ],
-    price: 990, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบจองคิว-นัดหมายรายช่าง-ตารางคิวไม่ชน-s.6hc8wq3u1o81ae', demo: 'queue', starterScope: 'ตั้งตารางคิว 1 แบบ พร้อมกำหนดเวลาทำการ'
+    price: 2500, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบจองคิว-นัดหมายรายช่าง-ตารางคิวไม่ชน-s.6hc8wq3u1o81ae', demo: 'queue', starterScope: 'ตั้งตารางคิว 1 แบบ พร้อมกำหนดเวลาทำการ'
   },
   {
     id: 'jobs', name: 'รับงาน / สั่งงาน', short: 'ระบบงาน', icon: 'kanban', color: '#1D4ED8',
@@ -78,7 +78,7 @@ export const PRODUCTS = [
       ['มอบงานให้ช่างหลายคนในงานเดียว', 'ได้ และเห็นว่าใครถืออยู่'],
       ['แนบรูปก่อน-หลังซ่อมได้ไหม', 'ได้ในระบบจริง แนบกับงานเพื่อส่งให้ลูกค้าดู']
     ],
-    price: 990, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบรับงาน-สั่งงาน-บอร์ดติดตามสถานะออเดอร์-s.mhcqwv37bib2vv', demo: 'jobs', starterScope: 'จัดบอร์ดงาน 1 แบบ พร้อมสถานะงานหลัก'
+    price: 2500, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบรับงาน-สั่งงาน-บอร์ดติดตามสถานะออเดอร์-s.mhcqwv37bib2vv', demo: 'jobs', starterScope: 'จัดบอร์ดงาน 1 แบบ พร้อมสถานะงานหลัก'
   },
   {
     id: 'members', name: 'ลูกค้า (สมาชิก)', short: 'ระบบสมาชิก', icon: 'users', color: '#7C3AED',
@@ -104,7 +104,7 @@ export const PRODUCTS = [
       ['ย้ายรายชื่อจาก Excel ได้ไหม', 'ได้ — นำเข้าเป็นไฟล์และตรวจรายการซ้ำให้'],
       ['คะแนนหมดอายุไหม', 'ตั้งกฎได้ตามที่ร้านต้องการ']
     ],
-    price: 790, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบสมาชิกร้านค้า-สะสมคะแนนและประวัติลูกค้า-s.os7djuasp2tl1k', demo: 'members', starterScope: 'ตั้งระดับสมาชิก 1 รูปแบบ พร้อมข้อมูลพื้นฐาน'
+    price: 1900, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบสมาชิกร้านค้า-สะสมคะแนนและประวัติลูกค้า-s.os7djuasp2tl1k', demo: 'members', starterScope: 'ตั้งระดับสมาชิก 1 รูปแบบ พร้อมข้อมูลพื้นฐาน'
   },
   {
     id: 'stock', name: 'สต็อกสินค้าและต้นทุน', short: 'ระบบสต็อก', icon: 'box', color: '#B45309',
@@ -130,7 +130,7 @@ export const PRODUCTS = [
       ['นับสต็อกพร้อมกันหลายคน', 'ได้ และระบบรวมผลให้'],
       ['ต้นทุนเฉลี่ยหรือ FIFO', 'เลือกวิธีคิดต้นทุนได้ตามการบัญชีของร้าน']
     ],
-    price: 1190, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบสต็อกสินค้า-คำนวณต้นทุน-แจ้งเตือนก่อนของขาด-s.vqqdaohs3yzag7', demo: 'stock', starterScope: 'ตั้งหมวดสินค้า 1 ชุด และจุดแจ้งเตือนสต็อก'
+    price: 2500, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบสต็อกสินค้า-คำนวณต้นทุน-แจ้งเตือนก่อนของขาด-s.vqqdaohs3yzag7', demo: 'stock', starterScope: 'ตั้งหมวดสินค้า 1 ชุด และจุดแจ้งเตือนสต็อก'
   },
   {
     id: 'documents', name: 'ใบเสร็จ / ใบกำกับภาษี', short: 'ระบบเอกสาร', icon: 'receipt', color: '#0F766E',
@@ -156,7 +156,7 @@ export const PRODUCTS = [
       ['ออกใบกำกับภาษีเต็มรูปได้ไหม', 'ได้ ตามรูปแบบที่สรรพากรกำหนด'],
       ['ใบเสร็จย้อนหลังกี่ปี', 'ในระบบจริงเก็บตามที่กฎหมายกำหนดและค้นได้']
     ],
-    price: 1190, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบออกใบเสร็จ-ใบกำกับภาษี-vat-7-พิมพ์และส่ง-pdf-s.gfpbdizscmwiq8', demo: 'documents', starterScope: 'ปรับหัวใบเสร็จ 1 แบบให้ตรงข้อมูลร้าน'
+    price: 2500, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบออกใบเสร็จ-ใบกำกับภาษี-vat-7-พิมพ์และส่ง-pdf-s.gfpbdizscmwiq8', demo: 'documents', starterScope: 'ปรับหัวใบเสร็จ 1 แบบให้ตรงข้อมูลร้าน'
   },
   {
     id: 'reports', name: 'ยอดขายและรายงาน', short: 'ระบบรายงาน', icon: 'chart', color: '#0369A1',
@@ -182,7 +182,7 @@ export const PRODUCTS = [
       ['แยกตามสาขาได้ไหม', 'ได้ เลือกดูรายสาขาหรือรวมทุกสาขา'],
       ['ส่งรายงานเข้าแชททุกเช้าได้ไหม', 'ได้ ตั้งเวลาส่งสรุปให้เจ้าของร้าน']
     ],
-    price: 990, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบรายงานยอดขาย-สรุปกำไรและภาพรวมร้าน-s.qh69weqoc5viax', demo: 'reports', starterScope: 'จัดมุมมองรายงาน 1 แบบจากข้อมูลที่มี'
+    price: 2500, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบรายงานยอดขาย-สรุปกำไรและภาพรวมร้าน-s.qh69weqoc5viax', demo: 'reports', starterScope: 'จัดมุมมองรายงาน 1 แบบจากข้อมูลที่มี'
   },
   {
     id: 'automation', name: 'แจ้งเตือนอัตโนมัติ', short: 'ระบบแจ้งเตือน', icon: 'bell', color: '#B42318',
@@ -208,7 +208,7 @@ export const PRODUCTS = [
       ['แก้ข้อความเองได้ไหม', 'ได้ ปรับถ้อยคำให้เป็นเสียงของร้าน'],
       ['ส่งกี่โมงได้บ้าง', 'ตั้งเวลาได้ตามที่ต้องการ เช่น ก่อนถึงนัด 1 ชั่วโมง']
     ],
-    price: 790, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบแจ้งเตือนอัตโนมัติ-คิว-งาน-และสต็อกใกล้หมด-s.77woh2qngupytx', demo: 'automation', starterScope: 'ตั้งข้อความเตือน 1 เหตุการณ์ พร้อมตรวจตัวอย่าง'
+    price: 1900, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับทำระบบแจ้งเตือนอัตโนมัติ-คิว-งาน-และสต็อกใกล้หมด-s.77woh2qngupytx', demo: 'automation', starterScope: 'ตั้งข้อความเตือน 1 เหตุการณ์ พร้อมตรวจตัวอย่าง'
   },
   {
     id: 'settings', name: 'ตั้งร้านและทีมงาน', short: 'ระบบตั้งร้าน', icon: 'settings', color: '#475569',
@@ -234,7 +234,7 @@ export const PRODUCTS = [
       ['กำหนดสิทธิ์ทีมได้ละเอียดแค่ไหน', 'ในระบบจริงกำหนดได้ว่าใครเห็นรายได้ ใครแก้ราคาได้'],
       ['เปลี่ยนเลขภาษีทีหลังได้ไหม', 'ได้ แต่เอกสารที่ออกไปแล้วไม่ถูกแก้ย้อนหลัง']
     ],
-    price: 590, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับตั้งค่าระบบร้านค้า-สาขา-ภาษี-vat-7-และสิทธิ์ทีมงาน-s.2ds5xvjkv88g09', demo: 'settings', starterScope: 'ตั้งข้อมูลร้าน 1 สาขา พร้อมสิทธิ์ทีมงานเริ่มต้น'
+    price: 1900, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับตั้งค่าระบบร้านค้า-สาขา-ภาษี-vat-7-และสิทธิ์ทีมงาน-s.2ds5xvjkv88g09', demo: 'settings', starterScope: 'ตั้งข้อมูลร้าน 1 สาขา พร้อมสิทธิ์ทีมงานเริ่มต้น'
   },
   {
     id: 'integrations', name: 'เชื่อมต่อ Google Sheets', short: 'ระบบเชื่อมต่อ', icon: 'plug', color: '#7C3AED',
@@ -260,7 +260,7 @@ export const PRODUCTS = [
       ['ข้อมูลออกอัตโนมัติทุกวันไหม', 'ตั้งเวลาได้ เช่น ทุกวัน 21:00'],
       ['ต่อระบบอื่นได้อีกไหม', 'ได้ ในระบบจริงต่อได้หลายระบบผ่าน API']
     ],
-    price: 1990, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับเชื่อมต่อระบบร้านค้ากับ-google-sheets-ส่งยอดขายอัตโนมัติ-s.qplyk8g9yu21qi', demo: 'integrations', starterScope: 'ตั้งการส่งข้อมูล 1 รูปแบบ โดยร้านเตรียมบัญชีและสิทธิ์ให้พร้อม'
+    price: 2900, fastwork: 'https://fastwork.com/user/onesystem/gigs/รับเชื่อมต่อระบบร้านค้ากับ-google-sheets-ส่งยอดขายอัตโนมัติ-s.qplyk8g9yu21qi', demo: 'integrations', starterScope: 'ตั้งการส่งข้อมูล 1 รูปแบบ โดยร้านเตรียมบัญชีและสิทธิ์ให้พร้อม'
   }
 ];
 
