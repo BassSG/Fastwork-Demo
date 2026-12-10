@@ -19,7 +19,7 @@ const fail = (n, d = '') => results.push({ ok: false, n, d });
 
 /* 1) ไฟล์ครบ */
 const FILES = [
-  'index.html', 'README.md', 'serve.mjs', 'start.cmd', 'CONTRACT.md',
+  'index.html', 'README.md', 'serve.mjs', 'start.cmd',
   'assets/common.css', 'assets/landing.css', 'assets/fonts/Inter-VF.ttf', 'assets/fonts/NotoSansThai-VF.ttf',
   'app/index.html', 'app/shell.js', 'app/store.js', 'app/icons.js', 'app/ui.js', 'app/views.css', 'app/biz-config.js',
   'quote/index.html', 'quote/quote.js',

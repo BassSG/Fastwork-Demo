@@ -13,7 +13,7 @@ const RULES = [
   { name: 'เบอร์เก่า 085', re: new RegExp(J('085', '-', '566'), 'g') },
   { name: 'เบอร์โทร 10 หลัก', re: /0[689]\d-\d{3}-\d{4}/g },
   { name: 'ลิงก์แอปแชท', re: new RegExp(J('line', '\\.', 'me'), 'gi') },
-  { name: 'ชื่อช่องทางเดิม', re: new RegExp(J('LINE', ' ', 'OA'), 'g') },
+  { name: 'ชื่อช่องทางเดิม', re: new RegExp(String.fromCharCode(76, 73, 78, 69) + ' OA', 'g') },
   { name: 'คำเรียกแอปแชท', re: new RegExp('\u0e25\u0e44\u0e19\u0e4c', 'g') },
   { name: 'ไอดีแชท', re: new RegExp(J('@', 'lineid'), 'gi') },
   { name: 'โดเมนเดโมเก่า', re: new RegExp(J('onesystem', '-', 'demo'), 'g') },

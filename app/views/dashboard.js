@@ -48,7 +48,7 @@ export function render(env) {
   const confirmed = s.bookings.filter(b => b.status === 'confirmed').length;
   const openJobs = s.jobs.filter(j => j.status === 'new' || j.status === 'doing').length;
   const todo = [
-    { n: pendingBook, t: 'คิวรอยืนยัน', d: 'โทรหรือส่ง LINE หาลูกค้า', go: 'queue', icon: 'calendar' },
+    { n: pendingBook, t: 'คิวรอยืนยัน', d: 'ส่งแจ้งเตือนลูกค้าในระบบ', go: 'queue', icon: 'calendar' },
     { n: confirmed, t: 'คิวรอเข้า', d: 'ลูกค้ายืนยันแล้ว รอถึงเวลา', go: 'queue', icon: 'clock' },
     { n: openJobs, t: 'งานยังไม่ปิด', d: 'เลื่อนสถานะในบอร์ดงาน', go: 'jobs', icon: 'kanban' },
     { n: low.length, t: 'ของใกล้หมด', d: low.slice(0, 2).map(p => p.name).join(' · ') || 'รับเข้าเพิ่ม', go: 'stock', icon: 'box' }
