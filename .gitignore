@@ -1,0 +1,9 @@
+# ของที่ไม่ขึ้นเว็บสาธารณะ
+tools/node_modules/
+_shots/
+research/
+*.log
+.DS_Store
+Thumbs.db
+
+_verify/

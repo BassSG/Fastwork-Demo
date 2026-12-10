@@ -1,0 +1,464 @@
+/* views.css — สไตล์เฉพาะหน้าโมดูล (เจ้าของ: หัวหน้าแชต) ใช้ตัวแปรจาก common.css เท่านั้น */
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;gap:1rem}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr) !important}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr !important}}
+
+/* ---------- รายการต้องทำ ---------- */
+.todo{display:flex;align-items:center;gap:.7rem;width:100%;padding:.6rem .65rem;border:1px solid var(--line);
+  border-radius:10px;background:var(--surface);cursor:pointer;text-align:left;transition:border-color var(--t) var(--ease),background var(--t) var(--ease)}
+.todo:hover{border-color:#CFE3DC;background:var(--surface-2)}
+.todo__i{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--warn-soft);color:var(--warn);flex:none}
+.todo b{display:block;font-size:.88rem;color:var(--ink);font-weight:600}
+.todo__n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 .3rem;border-radius:99px;
+  background:var(--warn-soft);color:var(--warn);font-size:.72rem;font-weight:700;vertical-align:1px}
+.todo small{font-size:.76rem;color:var(--muted)}
+.todo svg:last-child{color:var(--faint);flex:none}
+
+/* ---------- ขายหน้าร้าน ---------- */
+.pos{display:grid;grid-template-columns:1fr 364px;gap:1rem;align-items:start}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:.6rem}
+.pcard{display:grid;gap:.15rem;padding:.7rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  cursor:pointer;text-align:left;transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.pcard:hover{border-color:var(--accent);box-shadow:var(--sh-2);transform:translateY(-1px)}
+.pcard:active{transform:translateY(0)}
+.pcard:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.pcard__cat{font-size:.68rem;color:var(--muted)}
+.pcard b{font-size:.9rem;color:var(--ink);font-weight:590;line-height:1.3}
+.pcard__price{font-size:.98rem;font-weight:650;color:var(--ink)}
+.pcard__stock{font-size:.72rem;color:var(--muted)}
+.pcard__stock.is-low{color:var(--warn);font-weight:600}
+
+.cart{position:sticky;top:76px;display:flex;flex-direction:column;max-height:calc(100vh - 118px);overflow:hidden}
+.cart__body{flex:1 1 auto;min-height:0;overflow:auto;padding:.5rem .75rem}
+.cart .card__f{flex:none}
+.cart .card__h h3{display:flex;align-items:center;gap:.4rem}
+.cline{display:grid;grid-template-columns:1fr auto auto auto;gap:.5rem;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line-2)}
+.cline:last-child{border-bottom:0}
+.cline__n b{display:block;font-size:.86rem;color:var(--ink);font-weight:580;line-height:1.3}
+.cline__n small{font-size:.72rem;color:var(--muted)}
+.cart__sum{display:grid;gap:.25rem}
+.cart__sum .row{font-size:.86rem}
+.cart__tot{border-top:1px solid var(--line);padding-top:.45rem;margin-top:.35rem;font-size:1rem}
+.cart__tot b:last-child{color:var(--ink);font-size:1.15rem}
+
+.pays{display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin-top:.5rem}
+.pay{position:relative}
+.pay input{position:absolute;opacity:0;width:0;height:0}
+.pay span{display:block;text-align:center;padding:.42rem .2rem;border:1px solid var(--line);border-radius:9px;font-size:.82rem;cursor:pointer;background:var(--surface)}
+.pay input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:640}
+.pay input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.stepper button{width:30px;height:28px;border:0;background:var(--surface);cursor:pointer;color:var(--ink);font-size:1rem;line-height:1}
+.stepper button:hover{background:var(--line-2)}
+.stepper span{min-width:32px;text-align:center;font-size:.85rem;font-weight:620;color:var(--ink);font-variant-numeric:tabular-nums}
+
+@media (max-width:1080px){
+  .pos{grid-template-columns:1fr}
+  .cart{position:static;max-height:none}
+  .cart__body{max-height:44vh}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:380px){
+  .pgrid{grid-template-columns:1fr}
+}
+
+/* ---------- คิว ---------- */
+.qrow{display:grid;grid-template-columns:64px 1fr auto;gap:.7rem;align-items:center;padding:.6rem .7rem;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.qrow__act{display:flex;align-items:center;justify-content:flex-end;gap:.35rem;flex-wrap:wrap}
+@media (max-width:560px){.qrow{grid-template-columns:52px 1fr}.qrow__act{grid-column:1 / -1;justify-content:flex-start}}
+.qrow--free{border-style:dashed;background:var(--surface-2)}
+.qrow__t{font-weight:660;color:var(--ink);font-variant-numeric:tabular-nums}
+.qrow small{color:var(--muted);font-size:.78rem}
+
+/* ---------- บอร์ดงาน ---------- */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;align-items:start}
+.bcol{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:.6rem;min-height:180px}
+.bcol__h{display:flex;align-items:center;gap:.4rem;padding:.15rem .2rem .55rem;font-size:.84rem;font-weight:650;color:var(--ink)}
+.bcol__h .badge{margin-left:auto}
+.jcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem .65rem;margin-bottom:.5rem;box-shadow:var(--sh-1)}
+.jcard b{display:block;font-size:.88rem;color:var(--ink);font-weight:600;line-height:1.3}
+.jcard small{display:block;font-size:.76rem;color:var(--muted);margin-top:.1rem}
+.jcard__f{display:flex;gap:.3rem;margin-top:.5rem}
+@media (max-width:1080px){.board{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.board{grid-template-columns:1fr}}
+
+/* ---------- ตาราง/ฟอร์ม ---------- */
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:620px){.formgrid{grid-template-columns:1fr}}
+.tr-low td{background:var(--warn-soft)}
+.linkish{color:var(--accent-ink);font-weight:600;background:none;border:0;cursor:pointer;padding:0}
+
+/* ---------- ใบเสร็จ ---------- */
+.receipt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;max-width:420px;margin-inline:auto}
+.receipt .divider{margin:.6rem 0}
+.receipt .row{font-size:.86rem;padding:.12rem 0}
+
+/* ---------- การเชื่อมต่อ ---------- */
+.integ{display:grid;grid-template-columns:44px 1fr auto;gap:.8rem;align-items:center;padding:.85rem;border:1px solid var(--line);border-radius:12px}
+.integ__i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--line-2);color:var(--ink)}
+.integ b{display:block;font-size:.92rem;color:var(--ink)}
+.integ small{font-size:.78rem;color:var(--muted)}
+.sw{position:relative;width:44px;height:24px;border-radius:99px;background:var(--line);border:0;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.16s var(--ease);box-shadow:var(--sh-1)}
+.sw[aria-pressed="true"]{background:var(--accent)}
+.sw[aria-pressed="true"]::after{transform:translateX(20px)}
+
+/* ---------- ตั้งร้าน ---------- */
+.teamrow{display:grid;grid-template-columns:36px 1fr auto;gap:.7rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line-2)}
+.teamrow:last-child{border-bottom:0}
+
+/* =========================================================
+   รายละเอียดระดับพรีเมียม — KPI / กราฟเส้น / meter
+   ========================================================= */
+.kpi2{
+  position:relative; display:grid; gap:.35rem; padding:.95rem 1rem 1rem;
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  transition:border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.kpi2:hover{border-color:#D5E2DC; box-shadow:var(--sh-2); transform:translateY(-1px)}
+.kpi2--accent{background:linear-gradient(180deg,var(--accent-soft) 0%,var(--surface) 62%); border-color:#D3E5DE}
+.kpi2__top{display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem}
+.kpi2__label{font-size:.78rem; font-weight:600; color:var(--muted); line-height:1.3}
+.kpi2__icon{
+  width:28px; height:28px; border-radius:9px; display:grid; place-items:center; flex:none;
+  background:var(--line-2); color:var(--ink);
+}
+.kpi2--accent .kpi2__icon{background:#fff; color:var(--accent-ink)}
+.kpi2--accent .kpi2__label{color:var(--accent-ink)}
+.kpi2__icon svg{width:15px; height:15px}
+.kpi2__v{font-size:1.72rem; font-weight:660; color:var(--ink); letter-spacing:0; line-height:1.15;
+  font-variant-numeric:tabular-nums}
+.kpi2__foot{display:flex; align-items:flex-end; justify-content:space-between; gap:.5rem; min-height:30px}
+.kpi2__sub{font-size:.76rem; color:var(--muted); line-height:1.4}
+.spark{flex:none; opacity:.95}
+
+.delta{display:inline-flex; align-items:center; gap:.15rem; font-size:.74rem; font-weight:660;
+  padding:.05rem .35rem; border-radius:99px; font-variant-numeric:tabular-nums; white-space:nowrap}
+.delta--up{color:var(--ok); background:var(--ok-soft)}
+.delta--down{color:var(--bad); background:var(--bad-soft)}
+
+.meter{display:block; height:5px; border-radius:99px; background:var(--line-2); overflow:hidden}
+.meter > i{display:block; height:100%; border-radius:99px; background:var(--accent); transition:width .3s var(--ease)}
+.meter--warn > i{background:var(--warn)}
+.meter--soft{height:4px; background:#EDF1F6}
+.meter--soft > i{background:#8FCFBB}
+.todo__i svg{width:16px; height:16px; color:#8A5A12}
+.meter--bad > i{background:var(--bad)}
+
+.paybadge{display:inline-grid; place-items:center; min-width:34px; height:20px; padding:0 .38rem; border-radius:6px;
+  font-size:.68rem; font-weight:650; background:var(--line-2); color:var(--body); letter-spacing:0; white-space:nowrap}
+.paybadge--accent{background:var(--accent-soft); color:var(--accent-ink)}
+.paybadge--info{background:var(--info-soft); color:var(--info)}
+
+/* ---------- การ์ดสินค้าสำหรับ POS ---------- */
+.tile{position:relative; display:grid; gap:.2rem; padding:.7rem .75rem .65rem; text-align:left;
+  background:var(--surface); border:1px solid var(--line); border-radius:13px; cursor:pointer; overflow:hidden;
+  transition:transform var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease)}
+.tile::before{content:""; position:absolute; top:0; bottom:0; left:0; width:3px; background:var(--cat,var(--accent)); opacity:.85}
+.tile:hover{border-color:var(--cat,var(--accent)); box-shadow:var(--sh-2); transform:translateY(-2px)}
+.tile:active{transform:translateY(0)}
+.tile:disabled{opacity:.5; cursor:not-allowed; transform:none; box-shadow:none}
+.tile__top{display:flex; align-items:center; justify-content:space-between; gap:.4rem}
+.tile__cat{font-size:.66rem; letter-spacing:0; color:var(--muted)}
+.tile__stock{font-size:.68rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.tile b{font-size:.9rem; font-weight:600; color:var(--ink); line-height:1.3}
+.tile__price{font-size:1rem; font-weight:660; color:var(--ink); font-variant-numeric:tabular-nums}
+.tile__meter{margin-top:.2rem; opacity:.55}
+
+/* การ์ดแบบไม่มีรูป — ใช้สัญลักษณ์หมวดบนพื้นสีนุ่ม */
+.tile__head{display:flex; align-items:center; gap:.5rem; margin-bottom:.5rem}
+.tile__meta{display:grid; gap:.05rem; text-align:left}
+.tile__glyph{
+  display:inline-grid; place-items:center; width:36px; height:36px; flex:none; border-radius:10px;
+  background:var(--line-2); color:var(--cat, var(--accent));
+  background:color-mix(in srgb, var(--cat, var(--accent)) 12%, #fff);
+}
+.tile__glyph svg{width:18px; height:18px; stroke-width:1.6}
+
+/* การ์ดสินค้าที่มีรูป */
+.tile.tile--img{padding:0 !important; display:block}
+.tile--img .tile__media{display:block; aspect-ratio:1 / 1; overflow:hidden; background:#F1EDE6}
+.tile--img .tile__media img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s var(--ease)}
+.tile--img:hover .tile__media img{transform:scale(1.05)}
+.tile--img .tile__body{display:grid; gap:.1rem; padding:.55rem .65rem .6rem}
+.tile--img .tile__top{margin-bottom:.1rem}
+.tile--img b{font-size:.88rem; line-height:1.25}
+.tile--img .tile__metro{display:none}
+.tile:hover .tile__meter{opacity:.9}
+.tile{padding-left:.85rem !important}
+
+/* กล่องสรุปยอดในตะกร้า */
+.sum-box{display:grid; gap:.18rem; padding:.55rem .65rem; background:var(--surface-2);
+  border:1px solid var(--line-2); border-radius:10px; margin:.45rem 0 .55rem}
+.sum-box .row{font-size:.85rem}
+.cart__tot{display:flex; align-items:baseline; justify-content:space-between; padding-top:.45rem;
+  border-top:1px solid var(--line); margin-bottom:.35rem}
+.cart__tot b:first-child{font-size:.9rem; color:var(--body); font-weight:600}
+.cart__tot b:last-child{font-size:1.36rem; color:var(--ink); font-weight:680; letter-spacing:0}
+
+/* ---------- ตะกร้า ---------- */
+.cart__head-actions{display:flex; align-items:center; gap:.3rem}
+.cline{display:grid; grid-template-columns:1fr; gap:.35rem; padding:.6rem 0; border-bottom:1px solid var(--line-2)}
+.cline__row{display:flex; align-items:center; justify-content:space-between; gap:.5rem; grid-column:1 / -1}
+.cline__n b{display:block; font-size:.87rem; color:var(--ink); font-weight:590; line-height:1.25}
+.cline__n small{font-size:.72rem; color:var(--muted); font-variant-numeric:tabular-nums}
+.cline__qty{display:flex; align-items:center; gap:.35rem; width:100%; justify-content:space-between}
+.cart__empty{padding:1.6rem .5rem}
+
+/* ---------- ตารางบิลใน Dashboard ---------- */
+.billrow{display:grid; grid-template-columns:1.4fr .8fr .9fr .7fr .8fr; gap:.6rem; align-items:center;
+  padding:.6rem .75rem; border-bottom:1px solid var(--line-2); font-size:.86rem}
+.billrow:last-child{border-bottom:0}
+.billrow:hover{background:var(--surface-2)}
+.billrow__no{font-weight:640; color:var(--ink); font-variant-numeric:tabular-nums}
+.billrow__who{display:flex; align-items:center; gap:.5rem; min-width:0}
+.billrow__who span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+@media (max-width:620px){
+  .billrow{grid-template-columns:1.2fr .8fr .9fr; font-size:.82rem}
+  .billrow__pay,.billrow__time{display:none}
+}
+
+/* =========================================================
+   คิว / นัดหมาย — ตารางเวลารายช่าง
+   ========================================================= */
+.qwrap{display:grid; gap:1rem; grid-template-columns:1fr 316px; align-items:start}
+.qboard{overflow:hidden}
+.tl{display:grid; gap:3px; padding:.7rem .8rem 1rem; max-height:560px; overflow:auto; grid-auto-rows:60px}
+.tl__h{
+  display:flex; align-items:center; gap:.45rem; padding:.4rem .3rem;
+  position:sticky; top:0; z-index:3; background:var(--surface);
+  border-bottom:1px solid var(--line-2);
+}
+.tl__h b{font-size:.84rem; color:var(--ink); font-weight:620; display:block; line-height:1.2}
+.tl__h small{font-size:.7rem; color:var(--muted)}
+.tl__h--corner{font-size:.72rem; color:var(--muted); font-weight:600}
+.tl__t{font-size:.74rem; color:var(--muted); padding:.45rem .25rem 0 0; text-align:right;
+  font-variant-numeric:tabular-nums; border-top:1px solid var(--line-2)}
+.tl__t.is-now{color:var(--accent-ink); font-weight:700}
+.tl__cell{
+  min-height:0; height:100%; border:1px dashed #D9E0EA; border-radius:9px; background:var(--surface-2);
+  cursor:pointer; color:var(--faint); display:grid; place-items:center; font-size:1rem;
+  transition:background var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.tl__cell span{opacity:0; transition:opacity var(--t) var(--ease)}
+.tl__cell:hover{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-ink)}
+.tl__cell:hover span{opacity:1}
+.tl__block{
+  display:grid; gap:.05rem; align-content:center; min-height:0; height:100%; padding:.3rem .45rem;
+  border-radius:9px; border:1px solid; cursor:pointer; text-align:left; font:inherit;
+  transition:transform var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.tl__block:hover{transform:translateY(-1px); box-shadow:var(--sh-2)}
+.tl__block b{font-size:.8rem; font-weight:640; line-height:1.2; color:var(--ink)}
+.tl__block small{font-size:.68rem; color:var(--muted); line-height:1.25;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.tl__block .badge{font-size:.64rem; padding:.05rem .35rem}
+.tl__block--warn{background:var(--warn-soft); border-color:#F3DFC0}
+.tl__block--info{background:var(--info-soft); border-color:#CFDDFB}
+.tl__block--ok{background:var(--ok-soft); border-color:#C7E6DA; opacity:.85}
+.tl__block--bad{background:var(--bad-soft); border-color:#F3D6D2}
+
+.qside{display:grid; gap:1rem; position:sticky; top:76px}
+.qnext{display:grid; grid-template-columns:46px 1fr auto; gap:.5rem; align-items:center;
+  padding:.5rem .55rem; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+.qnext__t{font-weight:680; color:var(--ink); font-size:.86rem; font-variant-numeric:tabular-nums}
+.qnext__n b{display:block; font-size:.85rem; color:var(--ink); font-weight:600; line-height:1.25}
+.qnext__n small{font-size:.72rem; color:var(--muted)}
+
+@media (max-width:1180px){
+  .qwrap{grid-template-columns:1fr}
+  .qside{position:static; grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .qside{grid-template-columns:1fr}
+  .tl{max-height:none}
+}
+
+/* =========================================================
+   บอร์ดงาน — เวอร์ชันละเอียด
+   ========================================================= */
+.board{display:grid; grid-template-columns:repeat(4,1fr); gap:.85rem; align-items:start}
+.bcol{background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:.7rem .65rem .5rem; min-height:220px}
+.bcol__h{display:flex; align-items:center; gap:.4rem; font-size:.86rem; font-weight:660; color:var(--ink); padding:.1rem .15rem .15rem}
+.bcol__dot{width:8px; height:8px; border-radius:50%; background:var(--line); flex:none}
+.bcol--info .bcol__dot{background:var(--info)}
+.bcol--warn .bcol__dot{background:var(--warn)}
+.bcol--accent .bcol__dot{background:var(--accent)}
+.bcol--ok .bcol__dot{background:var(--ok)}
+.bcol__h .badge{margin-left:.15rem}
+.bcol__hint{font-size:.72rem; color:var(--muted); padding:0 .15rem .5rem; margin:0}
+.bcol__empty{padding:1.4rem .3rem; font-size:.8rem}
+.jcard{
+  background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:.55rem .6rem;
+  margin-bottom:.5rem; box-shadow:var(--sh-1); cursor:pointer;
+  transition:border-color var(--t) var(--ease), box-shadow var(--t) var(--ease), transform var(--t) var(--ease);
+}
+.jcard:hover{border-color:#D5E2DC; box-shadow:var(--sh-2); transform:translateY(-1px)}
+.jcard__top{display:flex; align-items:flex-start; gap:.45rem}
+.jcard__who{min-width:0}
+.jcard__who b{display:block; font-size:.85rem; color:var(--ink); font-weight:620; line-height:1.25;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.jcard__who small{display:block; font-size:.73rem; color:var(--muted); line-height:1.3;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.jcard__meta{display:flex; align-items:center; justify-content:space-between; gap:.4rem; margin-top:.45rem}
+.jcard__meta .badge{display:inline-flex; gap:.25rem; font-size:.68rem}
+.jcard__meta .badge .i{width:11px; height:11px}
+.jcard__amt{font-size:.84rem; font-weight:660; color:var(--ink)}
+.jcard__foot{display:flex; align-items:center; gap:.3rem; margin-top:.45rem; padding-top:.4rem; border-top:1px solid var(--line-2)}
+.jcard__foot .micro{display:inline-flex; align-items:center; gap:.2rem}
+.jcard__foot .i{width:12px; height:12px}
+
+@media (max-width:1080px){.board{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.board{grid-template-columns:1fr}.bcol{min-height:0}}
+
+/* ---------- ชิ้นส่วนรายงาน ---------- */
+.rank{display:inline-grid; place-items:center; width:18px; height:18px; border-radius:6px;
+  background:var(--line-2); color:var(--muted); font-size:.7rem; font-weight:700; vertical-align:1px}
+.dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:.35rem; vertical-align:1px}
+
+/* ---------- กฎแจ้งเตือน + พรีวิว LINE ---------- */
+.autowrap{display:grid; grid-template-columns:1fr 318px; gap:1rem; align-items:start}
+.rulecard{
+  display:grid; grid-template-columns:38px 1fr auto auto; gap:.7rem; align-items:center;
+  padding:.75rem .8rem; border:1px solid var(--line); border-radius:13px; background:var(--surface);
+  transition:border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.rulecard:hover{border-color:#D5E2DC; box-shadow:var(--sh-1)}
+.rulecard.is-on{border-color:#CFE3DC}
+.rulecard__i{width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  background:var(--line-2); color:var(--muted)}
+.rulecard.is-on .rulecard__i{background:var(--accent-soft); color:var(--accent-ink)}
+.rulecard__t b{display:block; font-size:.9rem; color:var(--ink); font-weight:620; line-height:1.3}
+.rulecard__t small{font-size:.78rem; color:var(--muted); line-height:1.4}
+
+.phone{
+  background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  box-shadow:var(--sh-2); position:sticky; top:76px;
+}
+.phone__bar{display:flex; align-items:center; gap:.55rem; padding:.7rem .85rem; background:#0B1220; color:#fff}
+.phone__ava{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:var(--accent); flex:none}
+.phone__bar b{display:block; font-size:.85rem; line-height:1.2}
+.phone__bar small{font-size:.68rem; color:#9AA8C4}
+.phone__body{padding:.8rem; display:grid; gap:.6rem; max-height:420px; overflow:auto; background:#EEF1F6}
+.bubble{
+  background:#fff; border-radius:14px 14px 14px 4px; padding:.55rem .7rem .45rem;
+  font-size:.82rem; line-height:1.55; color:var(--ink2); box-shadow:var(--sh-1); position:relative;
+}
+.bubble__t{display:block; font-size:.68rem; color:var(--accent-ink); font-weight:650; margin-bottom:.1rem}
+.bubble__time{display:block; text-align:right; font-size:.64rem; color:var(--faint); margin-top:.15rem}
+.phone__foot{padding:.55rem .8rem; font-size:.7rem; color:var(--muted); text-align:center; border-top:1px solid var(--line-2)}
+
+@media (max-width:1100px){
+  .autowrap{grid-template-columns:1fr}
+  .phone{position:static; max-width:360px}
+}
+
+/* ---------- ตั้งร้าน / เชื่อมต่อ ---------- */
+.setwrap{display:grid; grid-template-columns:1.55fr 1fr; gap:1rem; align-items:start}
+.integ-grid{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
+.integcard{
+  border:1px solid var(--line); border-radius:14px; background:var(--surface); padding:.9rem .95rem;
+  display:grid; gap:.7rem; transition:border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+}
+.integcard:hover{box-shadow:var(--sh-1)}
+.integcard.is-on{border-color:#CFE3DC}
+.integcard__top{display:flex; gap:.7rem; align-items:flex-start}
+.integcard__i{
+  width:44px; height:44px; border-radius:12px; display:grid; place-items:center; flex:none;
+  background:var(--line-2); color:var(--ink);
+}
+.integcard.is-on .integcard__i{background:var(--accent-soft); color:var(--accent-ink)}
+.integcard__t{flex:1; min-width:0}
+.integcard__t b{display:block; font-size:.94rem; color:var(--ink); font-weight:640; line-height:1.3}
+.integcard__t small{display:block; font-size:.79rem; color:var(--muted); line-height:1.45; margin-top:.1rem}
+.integcard__foot{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; padding-top:.55rem; border-top:1px solid var(--line-2)}
+.field .hint{margin-top:.1rem}
+
+@media (max-width:1080px){
+  .setwrap{grid-template-columns:1fr}
+  .integ-grid{grid-template-columns:1fr}
+}
+
+/* =========================================================
+   ใบเสร็จ / ใบกำกับภาษี — หน้าตาเอกสารจริง
+   ========================================================= */
+.inv{
+  background:var(--surface); border:1px solid var(--line); border-radius:12px;
+  padding:1.15rem 1.2rem 1rem; max-width:540px; margin-inline:auto;
+  font-variant-numeric:tabular-nums; color:var(--ink2);
+}
+.inv__head{display:flex; justify-content:space-between; gap:1rem; align-items:flex-start;
+  padding-bottom:.7rem; border-bottom:2px solid var(--ink)}
+.inv__brand b{display:block; font-size:1.08rem; font-weight:700; color:var(--ink); line-height:1.3}
+.inv__brand span{display:block; font-size:.76rem; color:var(--muted); line-height:1.5}
+.inv__doc{text-align:right; display:grid; gap:.1rem; font-size:.78rem; color:var(--muted)}
+.inv__kind{font-size:.72rem; font-weight:700; color:var(--ink); letter-spacing:.02em}
+.inv__doc b{color:var(--ink)}
+
+.inv__row{
+  display:grid; grid-template-columns:auto 1fr auto 1fr; gap:.3rem .6rem;
+  padding:.6rem 0; border-bottom:1px solid var(--line-2); font-size:.82rem;
+}
+.inv__label{color:var(--muted)}
+.inv__val{color:var(--ink); font-weight:600}
+
+.inv__table{width:100%; border-collapse:collapse; margin:.5rem 0 .7rem; font-size:.84rem}
+.inv__table th{
+  text-align:left; font-size:.7rem; font-weight:650; color:var(--muted);
+  padding:.35rem .3rem; border-bottom:1px solid var(--line); white-space:nowrap;
+}
+.inv__table td{padding:.4rem .3rem; border-bottom:1px dashed var(--line-2); vertical-align:top}
+.inv__table .num{text-align:right; white-space:nowrap}
+.inv__table tbody tr:last-child td{border-bottom:1px solid var(--line)}
+
+.inv__foot{display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:start}
+.inv__note{font-size:.74rem; color:var(--muted); display:grid; gap:.15rem; align-content:start}
+.inv__note b{color:var(--ink); font-size:.76rem}
+.inv__qr{
+  margin-top:.5rem; width:62px; height:62px; border:1px dashed var(--line); border-radius:8px;
+  display:grid; place-items:center; align-content:center; gap:0; color:var(--muted);
+}
+.inv__qr span{font-size:.9rem; font-weight:700; color:var(--ink2)}
+.inv__qr small{font-size:.6rem}
+.inv__totals{display:grid; gap:.18rem; min-width:200px; font-size:.82rem}
+.inv__totals > div{display:flex; justify-content:space-between; gap:1.2rem}
+.inv__totals b{color:var(--ink); font-weight:640}
+.inv__totals .grand{
+  margin-top:.3rem; padding-top:.4rem; border-top:1px solid var(--ink);
+  font-size:1rem; font-weight:700; color:var(--ink);
+}
+.inv__totals .grand b{font-size:1.15rem}
+
+.inv__sign{display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-top:1.2rem}
+.inv__sign > div{display:grid; gap:.15rem; justify-items:center; min-width:120px}
+.inv__line{display:block; width:120px; border-bottom:1px dotted var(--muted)}
+.inv__who{font-size:.7rem; color:var(--muted)}
+.inv__sign p{margin:0; font-size:.7rem; color:var(--muted); text-align:center; flex:1}
+
+@media print{
+  .inv{max-width:none; border:0; border-radius:0; padding:0; font-size:12px}
+  .inv__head{border-bottom-width:1px}
+  @page{margin:12mm}
+}
+
+/* ใบเสร็จบนจอแคบ — เรียงเป็นคอลัมน์เดียว อ่านได้ครบ */
+@media (max-width:520px){
+  .inv{padding:.9rem .85rem .8rem}
+  .inv__head{flex-direction:column; gap:.35rem}
+  .inv__doc{text-align:left; grid-auto-flow:row}
+  .inv__kind{font-size:.7rem}
+  .inv__row{grid-template-columns:auto 1fr; row-gap:.25rem; font-size:.78rem}
+  .inv__table{font-size:.78rem}
+  .inv__table th, .inv__table td{padding:.3rem .2rem}
+  .inv__foot{grid-template-columns:1fr; gap:.7rem}
+  .inv__totals{min-width:0; order:-1}
+  .inv__note{font-size:.7rem}
+  .inv__qr{width:52px; height:52px}
+  .inv__sign{flex-direction:column; align-items:stretch; gap:.7rem; margin-top:.9rem}
+  .inv__sign > div{justify-items:center}
+  .inv__sign p{order:-1}
+}

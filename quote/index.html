@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ใบสั่งงาน / ประเมินงบ — ONESYSTEM</title>
+<meta name="description" content="เลือกงานย่อยที่ร้านอยากเริ่ม ดูราคาเริ่มต้นและเวลาประมาณ แล้วทำใบสรุปงานได้">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/common.css">
+<link rel="stylesheet" href="../assets/landing.css">
+<link rel="stylesheet" href="../assets/motion.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script>
+<script defer src="../assets/motion.js"></script>
+<style>
+  .qhead{max-width:42rem;margin-bottom:1.6rem}
+  .qhead h1{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.5rem}
+  .qhead p{margin-top:.6rem;color:var(--muted)}
+  .qgrid{display:grid;grid-template-columns:1fr 372px;gap:1.4rem;align-items:start}
+  .qcol{display:grid;gap:1rem;min-width:0}
+  .qstep .card__h{counter-increment:q}
+  .qstep .card__h::before{content:counter(q);width:24px;height:24px;border-radius:50%;background:var(--accent-soft);
+    color:var(--accent-ink);display:grid;place-items:center;font-size:.8rem;font-weight:700;flex:none}
+  .qcol{counter-reset:q}
+  .picks{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .pick{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .7rem;border:1px solid var(--line);
+    border-radius:10px;cursor:pointer;background:var(--surface);transition:border-color var(--t) var(--ease),background var(--t) var(--ease)}
+  .pick:hover{border-color:#CFE3DC;background:var(--surface-2)}
+  .pick:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .pick input{margin-top:.2rem;width:17px;height:17px;accent-color:var(--accent);flex:none}
+  .pick b{display:block;font-size:.9rem;color:var(--ink);font-weight:590;line-height:1.35}
+  .pick span{font-size:.78rem;color:var(--muted)}
+  .pick--core{opacity:.75}
+  .qsum{position:sticky;top:80px}
+  .qsum__price{font-size:1.9rem;font-weight:660;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0}
+  .qsum__row{display:flex;justify-content:space-between;gap:.6rem;padding:.35rem 0;font-size:.88rem;border-bottom:1px dashed var(--line-2)}
+  .qsum__row b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .qsum__note{font-size:.76rem;color:var(--muted);line-height:1.5}
+  .brief{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:1rem;
+    font-size:.82rem;white-space:pre-wrap;line-height:1.65;max-height:46vh;overflow:auto;color:var(--ink2)}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+  .stepper button{width:36px;height:34px;border:0;background:var(--surface);cursor:pointer;font-size:1.1rem;color:var(--ink)}
+  .stepper button:hover{background:var(--line-2)}
+  .stepper span{min-width:44px;text-align:center;font-weight:620;color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:900px){
+    .qgrid{grid-template-columns:1fr}
+    .qsum{position:static}
+    .picks{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="lpnav">
+  <div class="lp lpnav__in">
+    <a class="lpnav__brand" href="../index.html"><span class="lpnav__mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></span> ONESYSTEM</a>
+    <nav class="lpnav__links" aria-label="เมนู">
+      <a href="../index.html">หน้าแรก</a>
+      <a href="../index.html#modules">โมดูล</a>
+      <a href="../index.html#price">ราคา</a>
+      <a href="../app/">เดโมระบบ</a>
+    </nav>
+    <os-theme></os-theme>
+    <a class="btn btn--ghost btn--sm" href="../app/">เปิดเดโมระบบ</a>
+    <a class="btn btn--pri btn--sm" href="https://fastwork.com/th/user/onesystem" target="_blank" rel="noopener">ปรึกษา/สั่งงานบน Fastwork</a>
+  </div>
+</header>
+
+<main class="lp" style="padding-block:2.4rem 4rem">
+  <div class="qhead reveal">
+    <span class="eyebrow">ใบสั่งงาน / ประเมินงบ</span>
+    <h1>เลือกงานเล็กที่อยากเริ่มก่อน</h1>
+    <p>เลือกงานย่อยหนึ่งอย่าง ดูราคาเริ่มต้นและเวลาประมาณ 2–4 ชั่วโมง จากนั้นทำใบสรุปไว้คุยรายละเอียดต่อได้เลย</p>
+  </div>
+
+  <div class="qgrid">
+    <div class="qcol">
+
+      <section class="card qstep">
+        <div class="card__h"><h3>ร้านของคุณเป็นแบบไหน</h3></div>
+        <div class="card__b">
+          <div class="picks" id="bizPicks"></div>
+        </div>
+      </section>
+
+      <section class="card qstep">
+        <div class="card__h"><h3>งานย่อยที่อยากเริ่ม</h3>
+          <span class="spacer"></span>
+          <button class="btn btn--sm btn--quiet" id="pickAll" type="button">เลือกทั้งหมด</button>
+        </div>
+        <div class="card__b">
+          <p class="hint" style="margin-bottom:.6rem">ราคาในแต่ละรายการเป็นงานขนาดเล็กตามตัวอย่าง ใช้เวลาประมาณ 2–4 ชั่วโมงต่อรายการ งานขอบเขตกว้างกว่านี้จะสรุปราคาให้ก่อนเริ่ม</p>
+          <div class="picks" id="modPicks"></div>
+        </div>
+      </section>
+
+      <section class="card qstep">
+        <div class="card__h"><h3>ขนาดร้าน</h3></div>
+        <div class="card__b stack">
+          <div class="row" style="justify-content:space-between">
+            <span>จำนวนสาขา</span>
+            <div class="stepper" data-step="branch"><button type="button" data-d="-1" aria-label="ลดสาขา">−</button><span id="branchVal">1</span><button type="button" data-d="1" aria-label="เพิ่มสาขา">+</button></div>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <span>จำนวนผู้ใช้ (พนักงาน)</span>
+            <div class="stepper" data-step="users"><button type="button" data-d="-1" aria-label="ลดผู้ใช้">−</button><span id="usersVal">3</span><button type="button" data-d="1" aria-label="เพิ่มผู้ใช้">+</button></div>
+          </div>
+          <label class="check" style="margin-top:.2rem"><input type="checkbox" id="rush"> ต้องการนัดทำงานแบบเร่งด่วน</label>
+        </div>
+      </section>
+
+      <section class="card qstep">
+        <div class="card__h"><h3>ช่องทางที่ต้องใช้</h3></div>
+        <div class="card__b">
+          <div class="picks" id="chanPicks"></div>
+        </div>
+      </section>
+
+      <section class="card qstep">
+        <div class="card__h"><h3>ข้อมูลร้านและโจทย์งาน</h3></div>
+        <div class="card__b">
+          <div class="grid" style="grid-template-columns:1fr 1fr;gap:.8rem">
+            <label class="field"><span>ชื่อร้าน *</span><input class="input" id="fShop" placeholder="เช่น อรุณคาเฟ่"></label>
+            <label class="field"><span>ชื่อผู้ติดต่อ (ชื่อเล่นได้)</span><input class="input" id="fName" placeholder="เช่น คุณฟ้า"></label>
+            <label class="field"><span>หมายเหตุเพิ่มเติม</span><input class="input" id="fNote" placeholder="เช่น ใช้เครื่องพิมพ์ใบเสร็จอยู่แล้ว"></label>
+          </div>
+          <p class="hint" style="margin-top:.6rem">ไม่ต้องกรอกเบอร์โทรหรือช่องทางติดต่อในหน้านี้ — ส่งใบสรุปงานผ่านแชท Fastwork ได้เลย</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="card qsum reveal" aria-label="สรุปการประเมิน">
+      <div class="card__h"><h3>สรุปขอบเขตงาน</h3></div>
+      <div class="card__b stack--sm">
+        <div class="qsum__row"><span>ธุรกิจ</span><b id="sBiz">คาเฟ่ / ร้านกาแฟ</b></div>
+        <div class="qsum__row"><span>งานที่เลือก</span><b id="sMods">0 / 10</b></div>
+        <div class="qsum__row"><span>สาขา / ผู้ใช้</span><b id="sScale">1 / 3</b></div>
+        <div class="qsum__row"><span>ช่องทาง</span><b id="sChan">เว็บร้าน</b></div>
+        <div class="qsum__row"><span>เวลาทำโดยประมาณ</span><b id="sWeeks">เลือกงานก่อน</b></div>
+        <div style="padding-top:.6rem">
+          <span class="micro muted">งบประมาณประเมิน (ตัวอย่าง)</span>
+          <div class="qsum__price" id="sPrice">เลือกรายการเพื่อดูราคา</div>
+        </div>
+        <p class="qsum__note">ราคาประเมินขึ้นกับขอบเขตงานจริง ทีมงานจะยืนยันรายละเอียด เวลา และราคาก่อนเริ่มทุกครั้ง</p>
+        <button class="btn btn--pri btn--block" id="makeBrief" type="button" disabled>สร้างใบสรุปงาน</button>
+        <a class="btn btn--pri btn--block" href="https://fastwork.com/th/user/onesystem" target="_blank" rel="noopener">ทักแชทส่งใบสรุปงานบน Fastwork</a>
+        <a class="btn btn--quiet btn--block" href="../app/">ลองใช้เดโมก่อน</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="lfoot">
+  <div class="lp lfoot__in">
+    <div>
+      <div class="lpnav__brand" style="font-size:.95rem">ONESYSTEM</div>
+      <p style="margin-top:.5rem;max-width:32rem">ใบสรุปงานนี้เป็นตัวอย่างประเมินงบ — ส่งต่อและสั่งงานได้บน Fastwork @onesystem เท่านั้น</p>
+    </div>
+    <div class="stack--sm">
+      <b class="strong" style="color:var(--ink)">Fastwork</b>
+      <a href="https://fastwork.com/th/user/onesystem" target="_blank" rel="noopener">ปรึกษา/สั่งงานบน Fastwork</a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="quote.js"></script>
+</body>
+</html>

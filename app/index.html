@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="th" data-biz="cafe">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบร้าน — ONESYSTEM เดโม</title>
+<meta name="description" content="เดโมทดลองใช้งานระบบจัดการร้าน ข้อมูลสมมติทั้งหมด — สั่งงานจริงผ่าน Fastwork @onesystem">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/common.css">
+<link rel="stylesheet" href="views.css">
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<a href="#screen" class="btn btn--sm" style="position:absolute;left:-9999px;top:0;z-index:999" onfocus="this.style.left='1rem';this.style.top='1rem'" onblur="this.style.left='-9999px'">ข้ามไปเนื้อหาหลัก</a>
+<noscript><div style="padding:.6rem 1rem;background:#FEF3C7;color:#713F12;font-size:.85rem">เดโมทดลองใช้งาน · ข้อมูลสมมติทั้งหมด · สั่งงานผ่าน Fastwork @onesystem</div></noscript>
+
+<div class="shell" id="shell" data-menu="closed">
+  <div id="app" style="display:contents"></div>
+</div>
+
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="shell.js"></script>
+</body>
+</html>
