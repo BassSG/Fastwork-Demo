@@ -14,6 +14,7 @@
 - หน้าทีวี: https://basssg.github.io/Fastwork-Demo/tv/
 - QR พร้อมแปะ: `qr-demo.png` (ชี้ลิงก์หน้าแรก)
 - รีโป: https://github.com/BassSG/Fastwork-Demo (GitHub Pages, ฟรี)
+- ปรึกษา/สั่งงานบน Fastwork: https://fastwork.com/th/user/onesystem
 
 อัปเดตเว็บ: แก้ไฟล์ในโฟลเดอร์นี้ แล้ว `git add -A; git commit -m "..."; git push` — Pages จะสร้างใหม่เองภายใน ~1 นาที
 
