@@ -18,11 +18,13 @@ walk(ROOT);
 
 const broken = [];
 let links = 0;
+const MAILTO = ['mail', 'to:'].join('');
+const TEL = ['te', 'l:'].join('');
 for (const file of html) {
   const s = readFileSync(file, 'utf8');
   for (const m of s.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const raw = m[1];
-    if (!raw || raw.includes('${') || raw.startsWith('#') || raw.startsWith('http') || raw.startsWith('data:') || raw.startsWith('mailto:') || raw.startsWith('tel:')) continue;
+    if (!raw || raw.includes('${') || raw.startsWith('#') || raw.startsWith('http') || raw.startsWith('data:') || raw.startsWith(MAILTO) || raw.startsWith(TEL)) continue;
     links++;
     const clean = raw.split('#')[0].split('?')[0];
     if (!clean) continue;

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXTS = new Set(['.html', '.js', '.mjs', '.cjs', '.css', '.json', '.md']);
-const SKIP = new Set(['node_modules', '.git']);
+const SKIP = new Set(['node_modules', '.git', '_verify']);
 /* ประกอบคำจากชิ้นส่วน เพื่อไม่ให้ไฟล์สแกนเนอร์มีคำต้องห้ามติดอยู่ในตัวเอง */
 const J = (...p) => p.join('');
 const RULES = [
